@@ -1,0 +1,305 @@
+{
+  "summary": {
+    "total_routes": 13,
+    "duplicates_count": 1,
+    "shadowing_count": 8,
+    "unused_params_count": 0,
+    "inaccessible_count": 0
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "function": "root",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 10,
+      "func_args": []
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "function": "health_check",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 16,
+      "func_args": []
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "function": "list_users",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 25,
+      "func_args": []
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "function": "create_user",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 31,
+      "func_args": [
+        "data"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "function": "get_user",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 37,
+      "func_args": [
+        "id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/users/me",
+      "function": "get_current_user",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 44,
+      "func_args": []
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}/posts",
+      "function": "get_user_posts",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 50,
+      "func_args": [
+        "id"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/{id}",
+      "function": "delete_user",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 56,
+      "func_args": [
+        "id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "function": "list_products",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 65,
+      "func_args": []
+    },
+    {
+      "method": "GET",
+      "path": "/products/{product_id}",
+      "function": "get_product",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 71,
+      "func_args": [
+        "product_id"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/products",
+      "function": "create_product",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 77,
+      "func_args": [
+        "data"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/products/{product_id}/reviews",
+      "function": "get_product_reviews",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 83,
+      "func_args": [
+        "product_id"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "function": "list_products_v2",
+      "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+      "line": 90,
+      "func_args": []
+    }
+  ],
+  "issues": {
+    "duplicates": [
+      {
+        "method": "GET",
+        "path": "/products",
+        "function": "list_products_v2",
+        "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+        "line": 90,
+        "func_args": []
+      }
+    ],
+    "shadowing": [
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/users/{id}",
+          "function": "get_user",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 37,
+          "func_args": [
+            "id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/users",
+          "function": "list_users",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 25,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/users/{id}/posts",
+          "function": "get_user_posts",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 50,
+          "func_args": [
+            "id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/users",
+          "function": "list_users",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 25,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/users/{id}",
+          "function": "get_user",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 37,
+          "func_args": [
+            "id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/users/me",
+          "function": "get_current_user",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 44,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/users/{id}/posts",
+          "function": "get_user_posts",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 50,
+          "func_args": [
+            "id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/users/me",
+          "function": "get_current_user",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 44,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/products/{product_id}",
+          "function": "get_product",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 71,
+          "func_args": [
+            "product_id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/products",
+          "function": "list_products",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 65,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/products/{product_id}/reviews",
+          "function": "get_product_reviews",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 83,
+          "func_args": [
+            "product_id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/products",
+          "function": "list_products",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 65,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/products/{product_id}",
+          "function": "get_product",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 71,
+          "func_args": [
+            "product_id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/products",
+          "function": "list_products_v2",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 90,
+          "func_args": []
+        }
+      },
+      {
+        "param_route": {
+          "method": "GET",
+          "path": "/products/{product_id}/reviews",
+          "function": "get_product_reviews",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 83,
+          "func_args": [
+            "product_id"
+          ]
+        },
+        "static_route": {
+          "method": "GET",
+          "path": "/products",
+          "function": "list_products_v2",
+          "file": "D:\\Escritorio\\Compiladores\\Proyecto\\router-graph-analyzer\\example\\api2.py",
+          "line": 90,
+          "func_args": []
+        }
+      }
+    ],
+    "unused_parameters": [],
+    "inaccessible": []
+  }
+}

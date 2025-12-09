@@ -1,0 +1,74 @@
+================================================================================
+ROUTER GRAPH ANALYSIS REPORT
+================================================================================
+
+Total Routes Found: 13
+Duplicates: 1
+Shadowing Issues: 8
+Unused Parameters: 0
+Inaccessible Routes: 0
+
+================================================================================
+
+ALL ROUTES:
+--------------------------------------------------------------------------------
+GET    /                              -> root() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:10
+GET    /health                        -> health_check() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:16
+GET    /users                         -> list_users() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:25
+POST   /users                         -> create_user() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:31
+GET    /users/{id}                    -> get_user() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:37
+GET    /users/me                      -> get_current_user() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:44
+GET    /users/{id}/posts              -> get_user_posts() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:50
+DELETE /users/{id}                    -> delete_user() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:56
+GET    /products                      -> list_products() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:65
+GET    /products/{product_id}         -> get_product() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:71
+POST   /products                      -> create_product() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:77
+GET    /products/{product_id}/reviews -> get_product_reviews() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:83
+GET    /products                      -> list_products_v2() at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:90
+
+DUPLICATE ROUTES:
+--------------------------------------------------------------------------------
+These routes have the same METHOD + PATH combination:
+
+  GET /products
+    in D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:90 (list_products_v2)
+
+SHADOWING ISSUES:
+--------------------------------------------------------------------------------
+Parameterized routes that may shadow static routes:
+
+  GET /users/{id} (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:37)
+    may shadow
+  GET /users (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:25)
+
+  GET /users/{id}/posts (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:50)
+    may shadow
+  GET /users (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:25)
+
+  GET /users/{id} (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:37)
+    may shadow
+  GET /users/me (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:44)
+
+  GET /users/{id}/posts (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:50)
+    may shadow
+  GET /users/me (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:44)
+
+  GET /products/{product_id} (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:71)
+    may shadow
+  GET /products (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:65)
+
+  GET /products/{product_id}/reviews (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:83)
+    may shadow
+  GET /products (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:65)
+
+  GET /products/{product_id} (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:71)
+    may shadow
+  GET /products (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:90)
+
+  GET /products/{product_id}/reviews (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:83)
+    may shadow
+  GET /products (at D:\Escritorio\Compiladores\Proyecto\router-graph-analyzer\example\api2.py:90)
+
+================================================================================
+END OF REPORT
+================================================================================

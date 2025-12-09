@@ -1,0 +1,79 @@
+digraph Routes {
+  // Graph settings
+  rankdir=LR;
+  bgcolor="#0f172a";
+  splines=ortho;
+  nodesep=0.8;
+  ranksep=2.0;
+
+  // Node defaults
+  node [
+    shape=box,
+    style="rounded,filled",
+    penwidth=0,
+    fontname="Segoe UI",
+    fontsize=11,
+    margin=0.35,
+    height=0.5
+  ];
+
+  // Edge defaults
+  edge [
+    color="#64748b",
+    penwidth=2.5,
+    arrowsize=0.8
+  ];
+
+  // Depth 0 routes
+  {
+    rank=same;
+    n0 [label="GET /", fillcolor="#3b82f6", fontcolor="#ffffff"];
+  }
+
+  // Depth 1 routes
+  {
+    rank=same;
+    n1 [label="GET /health", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n2 [label="GET /users", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n3 [label="POST /users", fillcolor="#10b981", fontcolor="#ffffff"];
+    n4 [label="GET /products", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n5 [label="POST /products", fillcolor="#10b981", fontcolor="#ffffff"];
+    n6 [label="GET /products", fillcolor="#3b82f6", fontcolor="#ffffff"];
+  }
+
+  // Depth 2 routes
+  {
+    rank=same;
+    n7 [label="GET /users/{id}", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n8 [label="GET /users/me", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n9 [label="DELETE /users/{id}", fillcolor="#ef4444", fontcolor="#ffffff"];
+    n10 [label="GET /products/{product_id}", fillcolor="#3b82f6", fontcolor="#ffffff"];
+  }
+
+  // Depth 3 routes
+  {
+    rank=same;
+    n11 [label="GET /users/{id}/posts", fillcolor="#3b82f6", fontcolor="#ffffff"];
+    n12 [label="GET /products/{product_id}/reviews", fillcolor="#3b82f6", fontcolor="#ffffff"];
+  }
+
+  // Route hierarchy (parent -> child)
+  n0 -> n1;
+  n0 -> n2;
+  n0 -> n3;
+  n0 -> n4;
+  n0 -> n5;
+  n0 -> n6;
+  n10 -> n12;
+  n2 -> n7;
+  n2 -> n8;
+  n2 -> n9;
+  n3 -> n7;
+  n3 -> n8;
+  n3 -> n9;
+  n4 -> n10;
+  n5 -> n10;
+  n6 -> n10;
+  n7 -> n11;
+  n9 -> n11;
+}
